@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!nginx.conf.template
+!*.html
+!assets/
+!assets/**
