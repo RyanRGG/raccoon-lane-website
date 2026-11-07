@@ -15,6 +15,7 @@ server {
     }
 
     location / {
+        add_header Cache-Control "no-cache" always;
         if ($host = www.raccoonlane.com) {
             return 308 https://raccoonlane.com$request_uri;
         }
