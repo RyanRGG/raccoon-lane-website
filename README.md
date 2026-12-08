@@ -64,4 +64,4 @@ Wait for Railway to verify the routing and ownership records and issue HTTPS cer
 References: [Railway custom domains](https://docs.railway.com/networking/domains), [Railway domain command](https://docs.railway.com/cli/domain), [Namecheap ALIAS records](https://www.namecheap.com/support/knowledgebase/article.aspx/10128/2237/how-to-create-an-alias-record/).
 
 ## Contact form
-The current contact form is intentionally backend-free. Submitting it opens a pre-filled email to `rggryang@gmail.com`. For production, it can later be connected to a form provider or a Raccoon Lane API endpoint.
+The current contact form is intentionally backend-free. Submitting it opens a pre-filled email to `raccoonlanesoftware@gmail.com`. For production, it can later be connected to a form provider or a Raccoon Lane API endpoint.
