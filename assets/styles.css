@@ -89,6 +89,19 @@ h1{font-size:clamp(3rem,6vw,5.6rem);line-height:.98;letter-spacing:-.055em;margi
 .hero-visual{position:relative;isolation:isolate;display:grid;gap:20px;min-width:0}
 .logo-card{padding:45px;mix-blend-mode:multiply}
 .logo-card img{width:100%;filter:brightness(1.02)}
+.brand{border-radius:12px}
+.logo-card{border-radius:var(--radius)}
+.brand:hover,.brand:focus-visible{
+  background-color:rgba(55,183,255,.12);
+  box-shadow:0 0 0 6px rgba(55,183,255,.12);
+}
+.logo-card:hover{
+  background-color:rgba(55,183,255,.08);
+  box-shadow:0 0 28px rgba(7,152,233,.22);
+}
+@media (prefers-reduced-motion:no-preference){
+  .brand,.logo-card{transition:background-color .2s ease,box-shadow .2s ease}
+}
 .hero-tags{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .hero-tag{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:16px;padding:18px 20px;background:linear-gradient(120deg,#fff,#f3faff);border:1px solid #cbdfea;border-radius:18px;box-shadow:0 8px 24px rgba(3,27,53,.06);color:var(--navy);min-width:0}
 .hero-tag-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#e5f4ff;color:#0678b8;box-shadow:inset 0 0 0 1px rgba(7,152,233,.08)}
@@ -104,6 +117,16 @@ h1{font-size:clamp(3rem,6vw,5.6rem);line-height:.98;letter-spacing:-.055em;margi
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.25s ease}
 .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(3,27,53,.08);border-color:#cbdde9}
+.home-services{
+  background:
+    radial-gradient(ellipse at 88% 5%,rgba(113,198,255,.21),transparent 58%),
+    linear-gradient(160deg,#fff 12%,#f4faff 57%,#e7f3fc 100%);
+}
+.home-bottom{
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(113,198,255,.2),transparent 58%),
+    linear-gradient(165deg,#f7fbff 8%,#fff 48%,#e7f3fc 100%);
+}
 .home-services .card{
   background:linear-gradient(155deg,#fff 50%,#f3f9ff);
   border-color:#d3e2ee;
@@ -143,7 +166,9 @@ h1{font-size:clamp(3rem,6vw,5.6rem);line-height:.98;letter-spacing:-.055em;margi
 .cta{padding:46px;border-radius:32px;background:linear-gradient(120deg,#021d38,#075f99);color:white;display:flex;justify-content:space-between;align-items:center;gap:28px;box-shadow:var(--shadow)}
 .cta h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:0 0 10px}.cta p{margin:0;color:#d6e5ef;max-width:650px}.cta .button{background:white;color:var(--navy);white-space:nowrap}
 footer{background:#02182e;color:#a8b8c7;padding:56px 0 26px}.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:50px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
-footer .brand{color:white;margin-bottom:14px}footer p{max-width:520px;margin:0}.footer-title{font-weight:800;color:white;margin-bottom:12px}.footer-links{display:grid;gap:8px}.footer-links a:hover{color:white}.copyright{padding-top:24px;display:flex;justify-content:space-between;gap:20px;font-size:.85rem}
+footer .brand{color:white;margin-bottom:14px}
+footer .brand img{filter:grayscale(1) invert(1) brightness(1.18);mix-blend-mode:screen}
+footer p{max-width:520px;margin:0}.footer-title{font-weight:800;color:white;margin-bottom:12px}.footer-links{display:grid;gap:8px}.footer-links a:hover{color:white}.copyright{padding-top:24px;display:flex;justify-content:space-between;gap:20px;font-size:.85rem}
 .page-hero{background:linear-gradient(140deg,#f5fbff,#fff);padding:100px 0 84px;border-bottom:1px solid var(--line)}
 .page-hero .container{max-width:940px;text-align:center}.page-hero .eyebrow{justify-content:center}.page-hero .eyebrow:before{display:none}.page-hero p{font-size:1.15rem;color:var(--text);max-width:760px;margin:22px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{padding:28px;border-radius:20px;background:#f7fbfd;border:1px solid var(--line)}.stat strong{display:block;font-size:2.2rem;line-height:1;color:var(--navy);margin-bottom:8px}.stat span{color:var(--text);font-size:.92rem}
