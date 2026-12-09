@@ -26,7 +26,8 @@ img{max-width:100%;display:block}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(221,230,238,.8)}
 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;color:var(--navy)}
-.brand img{width:54px;height:43px;object-fit:cover;object-position:top;mix-blend-mode:multiply}
+.brand img,.logo-card img{aspect-ratio:1025 / 605;object-fit:cover;object-position:top}
+.brand img{width:54px;mix-blend-mode:multiply}
 .brand span{font-size:1.05rem}
 .navlinks{display:flex;align-items:center;gap:26px;font-size:.94rem;font-weight:650;color:#43546a}
 .navlinks a:hover,.navlinks a.active{color:var(--blue)}
@@ -166,6 +167,9 @@ h1{font-size:clamp(3rem,6vw,5.6rem);line-height:.98;letter-spacing:-.055em;margi
 .cta{padding:46px;border-radius:32px;background:linear-gradient(120deg,#021d38,#075f99);color:white;display:flex;justify-content:space-between;align-items:center;gap:28px;box-shadow:var(--shadow)}
 .cta h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:0 0 10px}.cta p{margin:0;color:#d6e5ef;max-width:650px}.cta .button{background:white;color:var(--navy);white-space:nowrap}
 footer{background:#02182e;color:#a8b8c7;padding:56px 0 26px}.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:50px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media(min-width:901px){.home-footer-grid{grid-template-columns:1.3fr .7fr 1fr .7fr}}
+.home-footer-grid h2.footer-title{font-size:1rem;margin-top:0}
+.footer-project-description{font-size:.875rem}
 footer .brand{color:white;margin-bottom:14px}
 footer .brand img{filter:grayscale(1) invert(1) brightness(1.18);mix-blend-mode:screen}
 footer p{max-width:520px;margin:0}.footer-title{font-weight:800;color:white;margin-bottom:12px}.footer-links{display:grid;gap:8px}.footer-links a:hover{color:white}.copyright{padding-top:24px;display:flex;justify-content:space-between;gap:20px;font-size:.85rem}
