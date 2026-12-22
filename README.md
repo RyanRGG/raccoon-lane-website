@@ -63,6 +63,12 @@ Wait for Railway to verify the routing and ownership records and issue HTTPS cer
 
 References: [Railway custom domains](https://docs.railway.com/networking/domains), [Railway domain command](https://docs.railway.com/cli/domain), [Namecheap ALIAS records](https://www.namecheap.com/support/knowledgebase/article.aspx/10128/2237/how-to-create-an-alias-record/).
 
+### Enable HSTS after HTTPS verification
+
+Leave `HSTS_ENABLED=0` until the apex, `www`, and all other web subdomains have reliable HTTPS and certificate renewal. Check the DNS inventory, including wildcard records. Future subdomains must support HTTPS too.
+
+Set `HSTS_ENABLED=1` in Railway and redeploy. Run `curl -I https://raccoonlane.com/` and `curl -I https://www.raccoonlane.com/`. Verify that the 200 and 308 responses each include exactly one `Strict-Transport-Security: max-age=31536000; includeSubDomains` header. Disabling the flag stops sending the header but leaves previously cached policies in force until expiry.
+
 ## Contact form
 The current contact form is intentionally backend-free. Submitting it opens a pre-filled email to `info@raccoonlane.com`. For production, it can later be connected to a form provider or a Raccoon Lane API endpoint.
 

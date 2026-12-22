@@ -1,3 +1,9 @@
+# Railway terminates TLS before forwarding requests to NGINX.
+map "${HSTS_ENABLED}:$http_x_forwarded_proto:$host" $hsts {
+    default "";
+    ~^1:https:(www\.)?raccoonlane\.com$ "max-age=31536000; includeSubDomains";
+}
+
 server {
     listen ${PORT} default_server;
     listen [::]:${PORT} default_server;
@@ -7,6 +13,7 @@ server {
     index index.html;
     server_tokens off;
     absolute_redirect off;
+    add_header Strict-Transport-Security $hsts always;
 
     location = /healthz {
         access_log off;
@@ -16,6 +23,8 @@ server {
 
     location / {
         add_header Cache-Control "no-cache" always;
+        # A local add_header replaces inherited headers.
+        add_header Strict-Transport-Security $hsts always;
         if ($host = www.raccoonlane.com) {
             return 308 https://raccoonlane.com$request_uri;
         }

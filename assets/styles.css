@@ -26,7 +26,7 @@ img{max-width:100%;display:block}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(221,230,238,.8)}
 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;color:var(--navy)}
-.brand img,.logo-card img{aspect-ratio:1025 / 605;object-fit:cover;object-position:top}
+.brand img,.logo-card img{height:auto;aspect-ratio:1025 / 605;object-fit:cover;object-position:top}
 .brand img{width:54px;mix-blend-mode:multiply}
 .brand span{font-size:1.05rem}
 .navlinks{display:flex;align-items:center;gap:26px;font-size:.94rem;font-weight:650;color:#43546a}
