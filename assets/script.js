@@ -16,7 +16,7 @@ if (form) {
     const message = data.get('message') || '';
     const subject = encodeURIComponent(`Raccoon Lane Software project inquiry - ${project}`);
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject type: ${project}\n\n${message}`);
-    window.location.href = `mailto:raccoonlanesoftware@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@raccoonlane.com?subject=${subject}&body=${body}`;
   });
 }
 
