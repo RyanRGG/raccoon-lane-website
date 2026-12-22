@@ -65,3 +65,15 @@ References: [Railway custom domains](https://docs.railway.com/networking/domains
 
 ## Contact form
 The current contact form is intentionally backend-free. Submitting it opens a pre-filled email to `info@raccoonlane.com`. For production, it can later be connected to a form provider or a Raccoon Lane API endpoint.
+
+## Light and dark modes
+
+Keep light mode as the default for new pages and sites. Offer a visible dark mode switch in the header on desktop and mobile. The browser stores the visitor's explicit choice under the local storage key `site-theme` for this origin.
+
+To reuse the switch, copy `assets/theme.js` and `assets/theme.css`. Load the script in the head before the main stylesheet so the saved theme applies before paint. Load the theme stylesheet after the main stylesheet. Include this button once in the header.
+
+```html
+<button type="button" data-theme-toggle aria-label="Dark mode" hidden></button>
+```
+
+For other designs, adapt the palette and component selectors in the theme stylesheet. Verify both modes on narrow and wide screens, including keyboard focus, form fields, logos and navigation. Check that a fresh visit starts in light mode and that switching themes persists across navigation and reloads.
