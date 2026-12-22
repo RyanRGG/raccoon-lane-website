@@ -1,8 +1,24 @@
 const menuBtn = document.querySelector('.menu-btn');
 const navLinks = document.querySelector('.navlinks');
 if (menuBtn && navLinks) {
-  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    navLinks.classList.toggle('open', open);
+  }
+  menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  function closeOutside(event) {
+    if (!menuBtn.contains(event.target) && !navLinks.contains(event.target)) setMenu(false);
+  }
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('click', closeOutside);
+  matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
 }
 
 const form = document.querySelector('#contact-form');

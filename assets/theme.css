@@ -12,7 +12,7 @@
   cursor:pointer;
 }
 [data-theme-toggle]:hover { border-color:var(--blue); color:var(--blue) }
-[data-theme-toggle]:focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+
 [data-theme-toggle][aria-pressed="false"] .sun,
 [data-theme-toggle][aria-pressed="true"] .moon { display:none }
 
@@ -72,3 +72,7 @@
   .service-cards { grid-template-columns:1fr }
   main { overflow-wrap:anywhere }
 }
+
+[data-theme="dark"] .privacy-content h2 { color:var(--ink) }
+[data-theme="dark"] .field :is(input,textarea,select) { border-color:#94abc2 }
+[data-theme="dark"] footer .brand { color:white }
